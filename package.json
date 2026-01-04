@@ -2,11 +2,10 @@
   "name": "quotescroll",
   "description": "A Twitter/X-style feed for your Kindle book highlights. Import, browse, and save your favorite quotes.",
   "version": "1.0.0",
-  "license": "MIT",
   "author": "",
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "https://github.com/louannemur/QuoteScroll"
   },
   "keywords": [
     "kindle",

@@ -23,7 +23,7 @@ A Twitter/X-style feed for your Kindle book highlights. Import your highlights, 
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/quotescroll.git
+git clone https://github.com/louannemur/QuoteScroll.git
 cd quotescroll
 ```
 
@@ -103,10 +103,6 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 3. Commit your changes (`git commit -m 'Add some amazing feature'`)
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.
 
 ## Acknowledgments
 
