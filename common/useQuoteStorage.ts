@@ -136,19 +136,23 @@ export function useQuoteStorage(): UseQuoteStorageReturn {
     setShuffleSeed((s) => s + 1);
   }, []);
 
+  // Store shuffled order of quote IDs - only regenerate on explicit shuffle or new quotes
+  const shuffledOrder = React.useMemo(() => {
+    const ids = data.quotes.map((q) => q.id);
+    return shuffleArray(ids);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shuffleSeed, data.quotes.length]);
+
   // Compute filtered and sorted quotes
   const filteredQuotes = React.useMemo(() => {
     let result = [...data.quotes];
 
-    // Apply filter
-    if (filter === 'liked') {
-      result = result.filter((q) => q.isLiked);
-    }
-
     // Apply sort
     switch (sort) {
       case 'random':
-        result = shuffleArray(result);
+        // Use stable shuffled order
+        const orderMap = new Map(shuffledOrder.map((id, index) => [id, index]));
+        result.sort((a, b) => (orderMap.get(a.id) ?? 0) - (orderMap.get(b.id) ?? 0));
         break;
       case 'newest':
         result.sort((a, b) => new Date(b.highlightedAt).getTime() - new Date(a.highlightedAt).getTime());
@@ -161,9 +165,13 @@ export function useQuoteStorage(): UseQuoteStorageReturn {
         break;
     }
 
+    // Apply filter after sorting to maintain order
+    if (filter === 'liked') {
+      result = result.filter((q) => q.isLiked);
+    }
+
     return result;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data.quotes, filter, sort, shuffleSeed]);
+  }, [data.quotes, filter, sort, shuffledOrder]);
 
   return {
     quotes: data.quotes,

@@ -50,6 +50,19 @@ export default function QuoteScrollPage() {
   const [showUpload, setShowUpload] = React.useState(false);
   const [activeTab, setActiveTab] = React.useState<'home' | 'liked'>('home');
   const [showLibraryCard, setShowLibraryCard] = React.useState(true);
+  const [searchQuery, setSearchQuery] = React.useState('');
+
+  // Filter quotes by search query
+  const displayedQuotes = React.useMemo(() => {
+    if (!searchQuery.trim()) return filteredQuotes;
+    const query = searchQuery.toLowerCase();
+    return filteredQuotes.filter(
+      (q) =>
+        q.text.toLowerCase().includes(query) ||
+        q.bookTitle.toLowerCase().includes(query) ||
+        q.author.toLowerCase().includes(query)
+    );
+  }, [filteredQuotes, searchQuery]);
 
   const handleImport = (result: ImportResult) => {
     importQuotes(result.quotes, result.books);
@@ -117,13 +130,18 @@ export default function QuoteScrollPage() {
               <h2>Welcome to QuoteScroll</h2>
               <p>Import your Kindle highlights to get started. Upload My Clippings.txt from your device, or print to PDF from read.amazon.com/notebook.</p>
             </div>
+          ) : displayedQuotes.length === 0 && searchQuery ? (
+            <div className={styles.emptyMessage}>
+              <h2>No results found</h2>
+              <p>Try searching for a different term, book title, or author.</p>
+            </div>
           ) : filteredQuotes.length === 0 ? (
             <div className={styles.emptyMessage}>
               <h2>No liked highlights yet</h2>
               <p>Tap the heart on any highlight to save it here.</p>
             </div>
           ) : (
-            <QuoteFeed quotes={filteredQuotes} onLike={toggleLike} />
+            <QuoteFeed quotes={displayedQuotes} onLike={toggleLike} />
           )}
         </div>
       </main>
@@ -131,7 +149,22 @@ export default function QuoteScrollPage() {
       <aside className={styles.rightSidebar}>
         <div className={styles.searchBox}>
           <SearchIcon />
-          <span>Search</span>
+          <input
+            type="text"
+            placeholder="Search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className={styles.searchInput}
+          />
+          {searchQuery && (
+            <button
+              className={styles.clearSearch}
+              onClick={() => setSearchQuery('')}
+              aria-label="Clear search"
+            >
+              <CloseIcon />
+            </button>
+          )}
         </div>
 
         {showLibraryCard && (
