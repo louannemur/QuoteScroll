@@ -1,0 +1,59 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 32px;
+  max-width: 400px;
+  margin: 0;
+}
+
+.title {
+  font-size: 31px;
+  font-weight: 800;
+  color: rgb(231, 233, 234);
+  margin: 0 0 8px 0;
+  line-height: 36px;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-size: 15px;
+  color: rgb(113, 118, 123);
+  margin: 0 0 28px 0;
+  line-height: 20px;
+
+  a {
+    color: rgb(29, 155, 240);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
+  background-color: rgb(32, 35, 39);
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.button {
+  background-color: rgb(231, 233, 234);
+  color: rgb(15, 20, 25);
+  border: none;
+  border-radius: 9999px;
+  padding: 0 16px;
+  min-width: 36px;
+  min-height: 36px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: rgb(215, 219, 220);
+  }
+}
